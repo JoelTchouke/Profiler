@@ -1,12 +1,10 @@
 from __future__ import annotations
 
-from typing import List
-
 from app.models import TraceEvent, TransactionResult
 
 
-def correlate_events(events: List[TraceEvent]) -> List[TransactionResult]:
-    results: List[TransactionResult] = []
+def correlate_events(events: list[TraceEvent]) -> list[TransactionResult]:
+    results: list[TransactionResult] = []
     rx_by_id: dict[str, TraceEvent] = {}
 
     for event in events:
@@ -29,6 +27,7 @@ def correlate_events(events: List[TraceEvent]) -> List[TransactionResult]:
                     latency_s=None,
                     request_payload=event.payload,
                     response_payload=None,
+                    protocol=event.protocol,
                     status="timeout",
                 )
             )
@@ -43,6 +42,7 @@ def correlate_events(events: List[TraceEvent]) -> List[TransactionResult]:
                 latency_s=latency if latency >= 0 else None,
                 request_payload=event.payload,
                 response_payload=rx_event.payload,
+                protocol=event.protocol,
                 status=rx_event.status,
             )
         )

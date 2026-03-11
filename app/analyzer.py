@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 import math
-from typing import List, Optional
 
 from app.models import SessionSummary, TransactionResult
 
 
-def percentile(values: List[float], p: float) -> Optional[float]:
+def percentile(values: list[float], p: float) -> float | None:
     if not values:
         return None
     if len(values) == 1:
@@ -25,11 +24,12 @@ def percentile(values: List[float], p: float) -> Optional[float]:
     return d0 + d1
 
 
-def summarize_transactions(results: List[TransactionResult]) -> SessionSummary:
+def summarize_transactions(results: list[TransactionResult]) -> SessionSummary:
     latencies = [r.latency_s for r in results if r.latency_s is not None and r.status == "ok"]
     timeouts = sum(1 for r in results if r.status == "timeout")
     mismatches = sum(1 for r in results if r.status == "mismatch")
     malformed = sum(1 for r in results if r.status == "malformed")
+    errors = sum(1 for r in results if r.status == "error")
     matched = sum(1 for r in results if r.status == "ok" and r.response_timestamp is not None)
 
     avg_latency = sum(latencies) / len(latencies) if latencies else None
@@ -43,6 +43,7 @@ def summarize_transactions(results: List[TransactionResult]) -> SessionSummary:
         timeouts=timeouts,
         mismatches=mismatches,
         malformed=malformed,
+        errors=errors,
         avg_latency_s=avg_latency,
         min_latency_s=min_latency,
         max_latency_s=max_latency,

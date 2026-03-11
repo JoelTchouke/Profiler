@@ -18,6 +18,7 @@ def render_summary(summary: SessionSummary) -> str:
         f"Timeouts:           {summary.timeouts}",
         f"Mismatches:         {summary.mismatches}",
         f"Malformed:          {summary.malformed}",
+        f"Errors:             {summary.errors}",
         f"Average latency:    {format_seconds(summary.avg_latency_s)}",
         f"Min latency:        {format_seconds(summary.min_latency_s)}",
         f"Max latency:        {format_seconds(summary.max_latency_s)}",
